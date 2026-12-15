@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { GithubService } from './../github.service';
 import { BackButtonComponent } from './../back-button/back-button.component';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
   selector: 'app-commits',
   templateUrl: './commits.component.html',
   styleUrls: ['./commits.component.css']

@@ -1,23 +1,16 @@
-import { AppPage } from './app.po';
-import { browser, logging } from 'protractor';
+import { expect, test } from '@playwright/test';
 
-describe('workspace-project App', () => {
-  let page: AppPage;
-
-  beforeEach(() => {
-    page = new AppPage();
-  });
-
-  it('should display welcome message', () => {
-    page.navigateTo();
-    expect(page.getTitleText()).toEqual('Welcome to github-test!');
-  });
-
-  afterEach(async () => {
-    // Assert that there are no errors emitted from the browser
-    const logs = await browser.manage().logs().get(logging.Type.BROWSER);
-    expect(logs).not.toContain(jasmine.objectContaining({
-      level: logging.Level.SEVERE,
-    } as logging.Entry));
-  });
+test('shows users returned by GitHub without browser errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route(/^https:\/\/api\.github\.com\/users\?since=\d+$/, route =>
+    route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: [{ id: 1, login: 'fixture-user', avatar_url: '' }] }),
+  );
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  const response = page.waitForResponse(item => item.url().startsWith('https://api.github.com/users?'));
+  await page.goto('/');
+  expect((await response).ok()).toBe(true);
+  expect(errors).toEqual([]);
+  await expect(page.getByText('fixture-user')).toBeVisible();
+  expect(errors).toEqual([]);
 });
