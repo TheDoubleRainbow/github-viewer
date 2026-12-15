@@ -43,5 +43,13 @@
     "ts-node": "~7.0.0",
     "tslint": "~5.15.0",
     "typescript": "~3.4.3"
+  },
+  "overrides": {
+    "form-data@2": "2.5.7",
+    "loader-utils@1": "1.4.2",
+    "minimist@0": "0.2.4",
+    "socket.io-parser@3": "3.3.6",
+    "xmlhttprequest-ssl@1": "1.6.3",
+    "tree-kill@1": "1.2.2"
   }
 }
