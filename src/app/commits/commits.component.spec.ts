@@ -1,4 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { AppModule } from '../app.module';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CommitsComponent } from './commits.component';
 
@@ -6,12 +8,13 @@ describe('CommitsComponent', () => {
   let component: CommitsComponent;
   let fixture: ComponentFixture<CommitsComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ CommitsComponent ]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AppModule],
+      providers: [provideHttpClientTesting()]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CommitsComponent);
